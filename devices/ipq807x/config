@@ -1,7 +1,10 @@
 #
-# Every ipq807x board except the Xiaomi AX3600, which has its own device
-# directory (same image plus board-specific overlay files), and the boards
-# with a kernel partition under 6.5 MB (devices/ipq807x-6m-kernel).
+# Every ipq807x board except the Xiaomi AX3600 and AX9000, which build on
+# their own: the AX3600 for its board-specific overlay files, the AX9000 for
+# the fan control its EMC2305 needs, which is selected at image level and
+# would otherwise ride into every board here (PER_DEVICE_ROOTFS sorts
+# DEVICE_PACKAGES only). Also except the boards with a kernel partition under
+# 6.5 MB (devices/ipq807x-6m-kernel).
 #
 # Concatenated onto devices/common/config by prepare-build.sh. Neither branch
 # the builder builds has a compile-time ath11k or NSS memory profile, so boards
@@ -47,7 +50,6 @@ CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_tcl_linkhub-hh500v=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_tplink_deco-x80-5g=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_tplink_eap620hd-v1=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_tplink_eap660hd-v1=y
-CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_xiaomi_ax9000=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_yuncore_ax880=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_zbtlink_zbt-z800ax=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_zte_mf269=y

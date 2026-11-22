@@ -40,12 +40,18 @@ jobs:
       title: OpenWrt ppe-nss
       # Boards share a build unless a kernel option has to differ: the 6 MiB kernel
       # partitions take the REGULAR stack protector and no Rust (devices/*-6m-kernel).
-      devices: '["xiaomi_ax3600", "ipq807x", "ipq807x-6m-kernel", "ipq60xx", "ipq60xx-6m-kernel"]'
+      # The AX3600 and the AX9000 are on their own: the first for its overlay files,
+      # the second for packages no other board should carry (devices/xiaomi_ax9000).
+      devices: '["xiaomi_ax3600", "xiaomi_ax9000", "ipq807x", "ipq807x-6m-kernel", "ipq60xx", "ipq60xx-6m-kernel"]'
       # nss-firmware, and the luci fork carrying luci-app-qca-ppe-qos (openwrt/luci PR 8965),
       # which prepare-build.sh swaps in for the default luci feed.
+      # alpinefancontrol: the fan daemon and its LuCI app for the AX9000's EMC2305
+      # (devices/xiaomi_ax9000/config). A new feed is not bundled whole: only the
+      # packages a config selects are built.
       feeds: |
         src-git nss https://github.com/JuliusBairaktaris/nss-packages.git;ppe-nss
         src-git luci https://github.com/JuliusBairaktaris/luci.git;luci-app-ppe-qos
+        src-git alpinefancontrol https://github.com/Kostik00/openwrt-alpine-fan-control.git;master
       notes: |
         Pick the `...-<your device>-squashfs-sysupgrade.bin` asset and flash
         it over an existing OpenWrt install. These are sysupgrade images only -
@@ -60,6 +66,9 @@ jobs:
         mesh needs 11.4, the last line that accepts a mesh interface:
         `uci set nss-wifi.general.firmware=11.4; uci commit nss-wifi; reboot`.
 
+        The Xiaomi AX9000 builds on its own: its image runs the fan through
+        the EMC2305 with alpine-fan-control (LuCI: System -> Fan Control).
+
   ppe-wifi-offload:
     uses: ./.github/workflows/build-flavour.yml
     secrets: inherit
@@ -69,9 +78,12 @@ jobs:
       variant: ppe-wifi-offload
       release_prefix: ppe-wifi-offload
       title: OpenWrt ppe-wifi-offload
-      devices: '["xiaomi_ax3600", "ipq807x", "ipq807x-6m-kernel", "ipq60xx", "ipq60xx-6m-kernel"]'
+      devices: '["xiaomi_ax3600", "xiaomi_ax9000", "ipq807x", "ipq807x-6m-kernel", "ipq60xx", "ipq60xx-6m-kernel"]'
+      # the fan daemon for the AX9000, as in ppe-nss: it drives the EMC2305 over
+      # I2C, so it needs nothing from NSS.
       feeds: |
         src-git luci https://github.com/JuliusBairaktaris/luci.git;luci-app-ppe-qos
+        src-git alpinefancontrol https://github.com/Kostik00/openwrt-alpine-fan-control.git;master
       notes: |
         Pick the `...-<your device>-squashfs-sysupgrade.bin` asset and flash
         it over an existing OpenWrt install. These are sysupgrade images only -
@@ -83,3 +95,6 @@ jobs:
         firmware and no NSS Wi-Fi offload. ath11k runs its data path on the
         host CPUs, and Airtime Queue Limits (AQL) keep its transmit queues
         short, so latency stays low under load.
+
+        The Xiaomi AX9000 builds on its own: its image runs the fan through
+        the EMC2305 with alpine-fan-control (LuCI: System -> Fan Control).
