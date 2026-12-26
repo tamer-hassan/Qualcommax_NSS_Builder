@@ -1,0 +1,41 @@
+{
+ "latest": "ppe-wifi-offload-20261226T065946Z-51912483776",
+ "releases": [
+  {
+   "tag": "ppe-wifi-offload-20261226T065946Z-51912483776",
+   "time": 1798277890,
+   "groups": [
+    "ipq60xx",
+    "ipq60xx-6m-kernel",
+    "ipq807x",
+    "ipq807x-6m-kernel",
+    "xiaomi_ax3600",
+    "xiaomi_ax9000"
+   ]
+  },
+  {
+   "tag": "ppe-wifi-offload-20261225T072657Z-51747283814",
+   "time": 1798193141,
+   "groups": [
+    "ipq60xx",
+    "ipq60xx-6m-kernel",
+    "ipq807x",
+    "ipq807x-6m-kernel",
+    "xiaomi_ax3600",
+    "xiaomi_ax9000"
+   ]
+  },
+  {
+   "tag": "ppe-wifi-offload-20261224T070457Z-51532391970",
+   "time": 1798105349,
+   "groups": [
+    "ipq60xx",
+    "ipq60xx-6m-kernel",
+    "ipq807x",
+    "ipq807x-6m-kernel",
+    "xiaomi_ax3600",
+    "xiaomi_ax9000"
+   ]
+  }
+ ]
+}
